@@ -491,21 +491,169 @@ Link del tablero de Trello: [https://shorturl.at/IqitJ](https://shorturl.at/Iqit
 
 | **Repository** | **Branch** | **Commit Ids** | **Commit Message** | **Commit Message Body** | **Commited On (Date)** |
 |----------------|------------|----------------|--------------------|-------------------------|------------------------|
+| Fabric_Platform | feature/shared | 43d1b2ec345ac79a2bd174d8782f670284adc755 | feat(command-behaviors): implement exception handling, logging, and transaction behaviors for command processing |  | 03/11/2026 |
+| Fabric_Platform | feature/machinery | c28dca7d983bd14827e7469782eb3967f02b8523 | feat(user-stories): add comprehensive API technical stories for frontend integration |  | 03/11/2026 |
+| Fabric_Platform | feature/quality | a77481839aaceadd2b579514d49a65f60ae44c64 | feat(quality): added resources classes for defect and fabric inspection |  | 07/06/2026 |
+| Fabric_Platform | feature/machinery | aa52e16faff88944d7f63e9851de78d8a01164e8 | feat(machinery-interfaces): add MachinesController with register, query and status update endpoints |  | 09/11/2026 |
+| Fabric_Platform | feature/batches | f9dc86e1bd071044fee71f318b9dbdf4aa157174 | feat(batches): expose batch and traceability API endpoints |  | 10/06/2026 |
+| Fabric_Platform | feature/database | a264777089358adb60ecce6039c4c1bc8dd0b238 | feat(database): migrate to PostgreSQL and add Docker deployment |  | 12/06/2026 |
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
+En esta sección se presentan evidencias de la ejecución del backend platform y sus respectivos endpoints.
 
+**Figura 1. Endpoints del Bounded Context Dashboard**
+<div align="center">
+  <img src="../assets/evidence/Endpoint_dashboard_scalar.png">
+</div>
+
+**Figura 2. Endpoints del Bounded Context Quality**
+<div align="center">
+  <img src="../assets/evidence/Endpoint_defects_scalar.png">
+</div>
+
+<div align="center">
+  <img src="../assets/evidence/Endpoint_catalog_scalar.png">
+</div>
+
+<div align="center">
+  <img src="../assets/evidence/Endpoint_fi_scalar.png">
+</div>
+
+**Figura 3. Endpoints del Bounded Context Machinery**
+<div align="center">
+  <img src="../assets/evidence/Endpoint_machine_downtime_scalar.png">
+</div>
+
+<div align="center">
+  <img src="../assets/evidence/Endpoint_machine_maintenance_scalar.png">
+</div>
+
+<div align="center">
+  <img src="../assets/evidence/Endpoint_machine_available_scalar.png">
+</div>
+
+**Figura 4. Endpoints del Bounded Context Batches**
+<div align="center">
+  <img src="../assets/evidence/Endpoint_batches_scalar.png">
+</div>
+
+<div align="center">
+  <img src="../assets/evidence/Endpoint_alerts_scalar.png">
+</div>
+
+**Figura 6. Base de Datos**
+<div align="center">
+  <img src="../assets/evidence/database.jpg">
+</div>
+
+**Figura 7. Despliegue del backend en Render**
+<div align="center">
+  <img src="../assets/evidence/render_backend.jpeg">
+</div>
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
+Durante el Sprint 3, se realizó la documentación de los Web Services de Fabric utilizando OpenAPI de Scalar incorporadas en cada controlador de la API. Se colocó la documentación de los endpoints de los Bounded Contexts del backend, y la documentación de los sub-recursos de configuración de umbrales. La documentación se encuentra desplegada en Render a través de Scalar API.
 
+La especificación OpenAPI completa puede consultarse en los siguientes enlaces:
+
+- **Scalar API:** 
+- **Especificación OpenAPI (JSON):** 
+
+A continuación se presenta la relación de endpoints documentados con OpenAPI durante este Sprint, indicando para cada acción el verbo HTTP, la sintaxis de llamada, los parámetros esperados y la respuesta correspondiente.
+
+## Tabla de endpoints documentados
+
+| Bounded Context | Acción | Verbo HTTP | Sintaxis de llamada | Parámetros | Ejemplo de Request | Response |
+|---|---|---|---|---|---|---|
+| Dashboard Metrics | Obtener las métricas del dashboard de una fecha | GET | `/api/v1/dashboard-metrics` | - | `GET /api/v1/dashboard-metrics` | `200 OK` |
+| Dashboard Metrics | Obtener el historial de métricas del dashboard. | GET | `/api/v1/dashboard-metrics/history` | - | `GET /api/v1/dashboard-metrics/history` | `200 OK` |
+| Quality | Obtener los defectos | GET | `/api/v1/defects` | - | `GET /api/v1/defects` | `200 OK` |
+| Quality | Registrar un defecto de calidad en un lote de producción | POST | `/api/v1/defects` | Body `CreateDefectResource` | `{"batchId": "BATCH-2026-088", "defectType": "Mancha de aceite lubricante", "quantity": 4, "machineId": "CIRC-03", "origin": "Circular Knitting", "status": "Pending Decision", "observation": "Salpicaduras continuas detectadas en la revisión de rollo.", "disposition": null, "correctionType": null, "date": "2026-11-28T14:30:00Z"}` | `201 Created` / `400 Bad Request` |
+| Quality | Actualiza el estado y resolución de un defecto registrado | PUT | `/api/v1/defects/{id}​` | `id` (path, int) | `PUT /api/v1/defects/1` | `200 OK` / `404` |
+| Quality | Obtiene el listado de todas las inspecciones de tela registradas | GET | `/api/v1/fabric-inspections` | — | `GET /api/v1/fabric-inspections` | `200 OK` / `500 Internal Server Error` |
+| Quality | Registra una nueva inspección inicial de rollo de tela | POST | `/api/v1/fabric-inspections` | Body `CreateFabricInspectionResource` | `{"rollId": "ROLL-2026-001", "supplier": "Textil San Pedro S.A.C.", "inspectionDate": "2026-11-28", "sample": "Jersey 30/1 Algodón Pima", "color": "Navy", "initialResult": "Conforming", "rollStatus": "Available for Cutting", "rollLength": 85.5, "shadeMatch": "Matches approved sample", "weaveCondition": "No weave defects", "observation": "Rollo conforme en recepción inicial."}` | `201 Created` / `400 Bad Request` |
+| Quality | Obtiene el detalle de una inspección de tela por su ID | GET | `/api/v1/fabric-inspections/{id}` | `id` (path, int) | `GET /api/v1/fabric-inspections/1` | `200 OK` / `404 Not Found` |
+| Quality | Actualiza los parámetros técnicos y encogimiento de una inspección | PUT | `/api/v1/fabric-inspections/{id}​` | `id` (path, int) / Body `UpdateFabricInspectionResource` | `PUT /api/v1/fabric-inspections/1` | `200 OK` / `400 Bad Request` |
+| Quality | Actualiza el estado operativo de un rollo de tela inspeccionado | PUT | `/api/v1/fabric-inspections/{id}/status` | `id` (path, int) / Body `UpdateRollStatusResource` | `PUT /api/v1/fabric-inspections/1/status` | `200 OK` / `400` |
+| Machinery | Informar de un tiempo de inactividad de la máquina | POST | `/api/v1/machines/{machineId}/downtimes` | `machineId` (path, int) / Body `ReportMachineDowntimeResource` | `POST /api/v1/machines/1/downtimes` | `201 Created` / `400 Bad Request` / `404 Not Found` / `409 Conflict` |
+| Machinery | Obtén los tiempos de inactividad de una máquina | GET | `/api/v1/machines/{machineId}/downtimes` | `machineId` (path, int) | `GET /api/v1/machines/1/downtimes` | `200 OK` |
+| Machinery | Reanudar el funcionamiento de una máquina | PUT | `/api/v1/machines/{machineId}/downtimes/{downtimeId}/resumption` | `machineId` (path, int) / `downtimeId` (path, int) / Body `ResumeMachineOperationResource` | `PUT /api/v1/machines/1/downtimes/1/resumption` | `200 OK` / `404` / `404 Not Found` |
+| Machinery | Registrar mantenimiento | POST | `/api/v1/machines/{machineId}/maintenances` | `machineId` (path, int) / Body `RegisterMaintenanceRecordResource` | `{"technician": "", "maintenanceType": "", "description": "", "performedDate": null}` | `201 Created` / `400 Bad Request` |
+| Machinery | Obtén el historial de mantenimiento de una máquina | GET | `/api/v1/machines/{machineId}/maintenances` | `machineId` (path, int) | `GET /api/v1/machines/1/maintenances` | `200 OK` |
+| Machinery | Registrar una máquina | POST | `/api/v1/machines` | Body `RegisterMachineResource` | `{"code": "", "type": "", "location": "", "acquiredDate": null}` | `201 Created` / `400 Bad Request` / `409 Conflict` |
+| Machinery | Listar máquinas | GET | `/api/v1/machines` | - | `GET /api/v1/machines` | `200 OK` |
+| Machinery | Listar máquinas por su ID | GET | `/api/v1/machines/{machineId}` | `machineId` (path, int) | `GET /api/v1/machines/1` | `200 OK` / `404 Not Found` |
+| Machinery | Actualizar estatus de una máquina | PUT | `/api/v1/machines/{machineId}/status` | `machineId` (path, int) / Body `UpdateMachineStatusResource` | `PUT /api/v1/machines/1/status` | `200 OK` / `404 Bad Request` |
+| Batches | Listar todos los lotes | GET | `/api/v1/batches` | - | `GET /api/v1/batches` | `200 OK` |
+| Batches | Crear un lote | POST | `/api/v1/batches` | Body `CreateBatchResource` | `{"garmentModel": null, "projectedQuantity": null, "deliveryDate": 1, "notes": null}` | `201 Created` / `404 Bad Request` |
+| Batches | Listar lotes por su ID | GET | `/api/v1/batches/{id}` | `id` (path, int) | `GET /api/v1/batches/1` | `200 OK` / `404 Not Found` |
+| Batches | Actualizar la etapa de un lote | PUT | `/api/v1/batches/{id}` | `id` (path, int) / `UpdateBatchStageResource` | `PUT /api/v1/batches/1` | `200 OK` / `404 Bad Request` |
+| Batches | Obtenga el historial de trazabilidad de un lote | GET | `/api/v1/traceabilityhistory/{id}` | `id` (path, int) | `GET /api/v1/traceabilityhistory/1` | `200 OK` / `404 Bad Request` |
+| Batches | Actualizar un movimiento de trazabilidad | PUT | `/api/v1/traceabilityhistory/{id}` | `id` (path, int) / Body `UpdateTraceabilityMovementResource` | `PUT /api/v1/traceabilityhistory/1` | `200 OK` / `404 Bad Request` |
+| Batches | Obtenga el resumen de trazabilidad de un lote | GET | `/api/v1/traceabilitysummary/{id}` | `id` (path, int) | `GET /api/v1/traceabilitysummary/1` | `200 OK` / `404 Bad Request` |
+| Batches | Listar operadores de producción | GET | `/api/v1/operators` | - | `GET /api/v1/operators` | `200 OK` |
+| Batches | Añadir operadores de producción | POST | `/api/v1/operators` | Body `CreateProductionOperatorResource` | `{"name": "", "specialty": ""}` | `201 Created` / `400 Bad Request` |
+| Batches | Listar los operadores asignados a un lote | GET | `/api/v1/assignedoperators/{id}` | `id` (path, int) | `GET /api/v1/assignedoperators/1` | `200 OK` / `400 Bad Request` |
+| Batches | Asignar un operador a un lote  | POST | `/api/v1/assignedoperators` | Body `AssignOperatorResource` | `{"batchId": 1, "operatorName": ""}` | `201 Created` / `400 Bad Request` |
+| Batches | Listar observaciones de un lote | GET | `/api/v1/observations/{id}` | `id` (path, int) | `GET /api/v1/observations/1` | `200 OK` / `400 Bad Request` |
+| Batches | Crear observación de un lote | POST | `/api/v1/observations` | Body `CreateObservationResource` | `{"batchId": 1, "text": ""}` | `201 Created` / `400 Bad Request` |
 
 #### 5.2.3.7. Software Deployment Documentation Evidence for Sprint Review
 
+Durante el Sprint 3, el equipo ejecutó el despliegue integral de la plataforma Fabric en entornos cloud, articulando la interfaz web, la API REST y la base de datos relacional. El propósito de esta fase fue validar el funcionamiento completo del sistema en producción: asegurar que los usuarios de planta puedan registrar inspecciones y defectos desde la nube y que toda la información persista de forma confiable en tiempo real.
 
+ #### Topología de despliegue
+
+La infraestructura productiva de Fabric se distribuye en tres servicios cloud gestionados:
+
+| Componente | Proveedor | Stack y Herramientas | URL |
+|---|---|---|---|
+| API Rest (Backend) | Render | Docker · ASP.NET Core · Scalar |  |
+| Web Application (Frontend) | Firebase Hosting | Vue 3 · Vite · Axios |  |
+| Base de datos | Render (Managed DB) | PostgreSQL · EF Core (Npgsql) | (privada SSL) |
+
+ #### 1. Aprovisionamiento y Migración de Base de Datos (Render / PostgreSQL)
+
+Si bien las primeras etapas de desarrollo local se trabajaron sobre MySQL, para el entorno productivo se optó por aprovisionar una instancia gestionada de PostgreSQL en Render, centralizando la infraestructura en un mismo proveedor y garantizando conexiones cifradas mediante SSL.
+
+Las actividades realizadas fueron:
+
+1. Creación de la instancia para el aprovisionamiento del servicio PostgreSQL en Render y obtención de las credenciales de acceso junto con la cadena de conexión externa con requisito SSL
+2. Adaptación del proveedor ORM.
+3. Regeneración del esquema y eliminación del historial de migraciones generado previamente para MySQL y creación de una migración limpia adaptada a PostgreSQL.
+4. Validación de las tablas del dominio y de la tabla de control directamente en el servidor remoto.
+
+#### 2. Despliegue Continuo de la API REST (Render / Docker)
+
+El backend se alojó como un Web Service en Render empaquetado mediante Docker y vinculado al repositorio de GitHub, habilitando un flujo de entrega continua que recompila y actualiza la API automáticamente tras cada integración en la rama principal.
+
+Las actividades realizadas fueron:
+
+1. Vinculación del repositorio en Render apuntando al Dockerfile de la solución para estandarizar la compilación y ejecución del entorno .NET.
+2. Registro de la cadena de conexión hacia PostgreSQL y de los CORS dentro de las Environment Variables de Render. Para evitar filtraciones de seguridad en el control de versiones, los archivos de configuración local se mantuvieron excluidos mediante .gitignore.
+3. Habilitación de Scalar en el entorno productivo para exponer y auditar los contratos REST incluyendo los recursos de inspecciones de tela y gestión de defectos.
+4. Revisión de los registros de despliegue en Render hasta confirmar el arranque exitoso del servidor y la respuesta correcta de la especificación OpenAPI.
+
+#### 3. Publicación de la Interfaz Web (Firebase Hosting)
+
+La aplicación cliente, construida con Vue 3 y Vite, se desplegó en Firebase Hosting para ofrecer acceso rápido desde cualquier navegador de planta sin requerir instalaciones locales.
+
+El proceso de publicación comprendió los siguientes pasos:
+
+1. Configuración de las variables de entorno de producción para redirigir las peticiones HTTP de la capa de infraestructura hacia el servicio desplegado en Render.
+2. Inicialización del proyecto mediante Firebase CLI, estableciendo el directorio como carpeta pública y definiendo las reglas de reescritura necesarias para soportar la navegación SPA de Vue Router.
+3. Generación del paquete optimizado de producción con `npm run build` y publicación en la nube mediante el comando `firebase deploy`.
+4. Ejecución de flujos completos desde la aplicación web desplegada como registro de nuevos rollos, actualización de parámetros físicos, pruebas de encogimiento y seguimiento de defectos, verificando su almacenamiento inmediato en la base de datos PostgreSQL de Render.
 
 #### 5.2.3.8. Team Collaboration Insights During Sprint
 
+Se muestra como evidencia los insights de cada miembro del equipo.
+
+<p align = "left">
+   <img src="../assets/insights/team_collab_sprint_3.png">
+</p>
 
 
 ### 5.2.4. Sprint 4
