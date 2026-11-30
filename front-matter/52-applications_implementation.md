@@ -427,7 +427,7 @@ Durante la sesión de planificación del Sprint 3, el equipo evaluó los resulta
 | :--- | :--- |
 | Sprint # | Sprint 3 |
 | Date | 2026-11-02 |
-| Time | 02:30:20 |
+| Time | 02:30 PM |
 | Location | Discord |
 | Prepared By | Tello Palacios, Fabrizio Rafael |
 | Attendees (to planning meeting) | Flores Martinez, Ricardo Andres / Estupiñan Olortegui, Juan Sebastián / Reátegui Galarcep, Diego Sebastián / Tello Palacios, Fabrizio Rafael |
@@ -658,21 +658,71 @@ Se muestra como evidencia los insights de cada miembro del equipo.
 
 ### 5.2.4. Sprint 4
 
+El cuarto sprint de nuestro proyecto se caracterizó por un trabajo simultáneo en distintas partes dentro de Fabric. Por un lado se realizaron correcciones dentro del frontend, mejorando su funcionalidad y refinando su estética. Por otro lado, el equipo continuó con el desarrollo e integración de los servicios de la Web Platform, enfocándose en el acoplamiento del IAM en la plataforma
+
 #### 5.2.4.1. Sprint Planning 4
 
+Para este sprint, la reunión de Sprint Planning nos permitió evaluar nuestra velocidad previa y definir las nuevas metas. En esta fase, el equipo seleccionó las historias tecnicas orientadas a la autenticacion del usuario, su registro e inicio de sesión.
 
+| Campo / Sección | Detalle |
+| :--- | :--- |
+| Sprint # | Sprint 4 |
+| Date | 2026-11-25 |
+| Time | 20:30 |
+| Location | Discord |
+| Prepared By | Tello Palacios, Fabrizio Rafael |
+| Attendees (to planning meeting) | Estupiñan Olortegui, Juan Sebastián / Reátegui Galarcep, Diego Sebastián / Tello Palacios, Fabrizio Rafael |
+| Sprint 3 Review Summary | A lo largo del Sprint 3 se desarrolló e integró el backend RESTful de Fabric con ASP.NET Core, bajo una arquitectura fundamentada en bounded contexts. Se culminaron las 8 Technical Stories previstas, lo que equivale a 24 Story Points, e implicó la implementación de los servicios de gestión de lotes, trazabilidad, operarios, calidad, rollos de tela, defectos y maquinaria. Los 17 endpoints principales quedaron documentados con OpenAPI y Scalar, y su funcionamiento se verificó por medio de pruebas de ejecución. De igual manera, la persistencia se migró a PostgreSQL, la API se desplegó en Render mediante Docker y la aplicación web se publicó en Firebase Hosting. Por último, el equipo validó el flujo completo de registro de información, desde el frontend hasta la base de datos en producción. |
+| Sprint 3 Retrospective Summary | Como aciertos destacamos la distribución del trabajo por bounded contexts, lo que permitió que los integrantes avanzaran en paralelo con responsabilidades claras de liderazgo y colaboración. También fue positivo haber reemplazado la API simulada por servicios reales persistentes y haber integrado documentación, pruebas y despliegue dentro del mismo sprint. Como oportunidad de mejora identificamos la necesidad de mantener una integración continua más frecuente entre el backend, el frontend y la base de datos, además de preparar con mayor anticipación las configuraciones de conectividad, CORS y variables de entorno en los servicios cloud. Para los siguientes sprints acordamos continuar utilizando ASP.NET Core, PostgreSQL, Scalar y despliegues automatizados, priorizando primero la integración completa de las funcionalidades críticas y la resolución temprana de errores técnicos. |
+| Sprint 4 Goal | Nuestro objetivo se centra en que los usuarios de las MYPE textiles puedan registrarse e iniciar sesión en Fabric para acceder a las funcionalidades de gestión de su operación. Consideramos que esto les brindará un acceso más personalizado y confiable a la plataforma, lo que facilitará el uso de sus herramientas desde una cuenta propia. Ello se confirmará cuando un usuario logre completar su registro, iniciar sesión y acceder correctamente a la aplicación. |
+| Sprint 3 Velocity | Establecimos un Velocity de 10 Story Points para este Sprint 4. |
+| Sum of Story Points | 10 |
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
 
+En esta sección se presenta la matriz de liderazgo y colaboración (LACX), donde se definen los roles de cada integrante en los distintos frentes de trabajo del Sprint 4.
 
+| Team Member (Last Name, First Name) | GitHub Username | IAM | WebApplication | Documentation |
+|------------------------------------|----------------|-------------|-------------|--------------|
+| Tello Palacios, Fabrizio Rafael | F4bris | L | C | C |
+| Estupiñan Olortegui, Juan Sebastián | JuanSEstupinan | C | L | C |
+| Reátegui Galarcep, Diego Sebastián | Diego201101 | C | C | L |
 
 #### 5.2.4.3. Sprint Backlog 4
 
+A continuación, se detallan las Technical priorizadas y las tareas asociadas:
 
+| Sprint # | Sprint 4 | | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| **User Story** | | **Work-Item / Task** | | | | | |
+| **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
+| TS006 | API para gestión de usuarios | T-01 | Modelo y persistencia de usuarios | Crear el modelo de usuario y configurar su persistencia para almacenar los datos necesarios para el registro y la gestión de cuentas. | 4 | Tello Palacios, Fabrizio Rafael | Done |
+|  |  | T-02 | Endpoints de gestión de usuarios | Implementar los endpoints para registrar usuarios y consultar o actualizar su información, con validaciones de los datos recibidos. | 4 | Tello Palacios, Fabrizio Rafael | Done |
+| TS013 | Servicio de autenticación y emisión de tokens de acceso | T-03 | Validación de credenciales y emisión de tokens | Implementar la validación de credenciales y la emisión de tokens de acceso para usuarios autenticados. | 6 | Tello Palacios, Fabrizio Rafael | Done |
+|  |  | T-04 | Integración del inicio de sesión | Conectar el flujo de inicio de sesión de la aplicación con el servicio de autenticación y verificar el acceso con credenciales válidas e inválidas. | 6 | Estupiñan Olortegui, Juan Sebastián | Done |
+| TS023 | Servicio de control de acceso a endpoints según el rol del usuario | T-05 | Configuración de roles y políticas de autorización | Definir los roles de usuario y las políticas de autorización necesarias para proteger los endpoints según el perfil correspondiente. | 4 | Tello Palacios, Fabrizio Rafael | Done |
+|  |  | T-06 | Verificación de acceso según el rol | Aplicar y probar las políticas de acceso, comprobando que cada rol pueda acceder únicamente a los recursos autorizados. | 4 | Reátegui Galarcep, Diego Sebastián | Done |
+| TS024 | Servicio de cierre de sesión e invalidación de tokens de acceso | T-07 | Endpoint de cierre de sesión | Implementar el endpoint para cerrar la sesión activa e invalidar el token de acceso del usuario. | 5 | Tello Palacios, Fabrizio Rafael | Done |
+|  |  | T-08 | Pruebas de invalidación del token | Verificar que, después del cierre de sesión, el token invalidado no permita acceder a los endpoints protegidos. | 3 | Reátegui Galarcep, Diego Sebastián | Done |
+
+<br>
+
+A continuación se muestra la evolución del tablero en Trello durante el Sprint 4:
+
+<p align = "center">
+   <img src="../assets/sprint_backlog/sprint4.png">
+</p>
+
+Link del Sprint: [https://shorturl.at/hdNOE](https://shorturl.at/hdNOE)
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
-
+| Repository | Branch | Commit Ids | Commit Message | Commit Message Body | Committed on (Date) |
+|------------|--------|-----------|----------------|---------------------|---------------------|
+| Fabric-WebApplication | develop | 2d85456aba95bdec24b2cd882a6bea8829c49532 | feat(iam): add sign-in, sign-up, auth store, interceptor and guard |  | 28/11/2026 |
+| Fabric-WebApplication | develop | 010ff16438bbc8fbba0557dbf6bf459c2bbf002f | chore(api): add json-server auth middleware for local iam testing |  | 28/11/2026 |
+| Fabric-Platform | develop | a1ebd1f8a587b3cda9a3430486e2571149aace4e | feat(iam): add user aggregate, commands, queries and domain service contracts |  | 29/11/2026 |
+| Fabric-Platform | develop | 256ab38774954fd1edf13a3d9dc55c1838b508a4 | feat(db): add iam users migration and modified development |  | 30/11/2026 |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
@@ -680,12 +730,22 @@ Se muestra como evidencia los insights de cada miembro del equipo.
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
-
+Durante este sprint, la arquitectura de Web Services no recibió cambios conforme a la documentación Scalar detallada en el Sprint 3, enfocándo más en la gestión de usuarios.
 
 #### 5.2.4.7. Software Deployment Documentation Evidence for Sprint Review
 
+El despliegue de los componentes del Sprint 4 se realizó en las siguientes plataformas:
 
+| Componente | Proveedor | Tecnología | URL |
+|---|---|---|---|
+| Web Services (Backend) | Render | Docker · ASP.NET Core 10 |  |
+| Web Application (Frontend) | Firebase Hosting | Vue 3 · Vite |  |
+| Landing Page | GitHub Pages | GitHub Pages | [https://upc-pre-202620-1asi0730-8150-glitchlab.github.io/Fabric-web-site/](https://upc-pre-202620-1asi0730-8150-glitchlab.github.io/Fabric-web-site/) |
 
 #### 5.2.4.8. Team Collaboration Insights During Sprint
 
+Para el desarrollo de este cuarto sprint, el equipo colaboró mediante correciones en el backend y la implementacion del IAM:
 
+<p align = "left">
+   <img src="../assets/insights/team_collab_sprint_4.png">
+</p>
